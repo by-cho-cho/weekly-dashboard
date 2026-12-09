@@ -2150,6 +2150,8 @@ function renderChart() {
         barWidth: '14%',
         connectNulls: true,
         markLine: (ci === 0 && markLineCfg) ? markLineCfg : undefined,
+        // 월별 합계 ∑ 배지(선택한 품목군 전체 합, 이중집계 제거된 agg 기준)는 첫 라인에 한 번만 붙임
+        markPoint: ci === 0 ? makeMonthSumMP(metric, METRIC_COLORS[metric]) : undefined,
       });
       legend.push(cat);
     });
